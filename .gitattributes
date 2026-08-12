@@ -1,0 +1,51 @@
+# Normalise line endings for text; let git detect what is text.
+* text=auto
+
+# ---------------------------------------------------------------
+# Unity YAML — route through Unity's own smart merge tool.
+# Enable once per machine with:
+#   git config merge.unityyamlmerge.driver \
+#     '"C:/Program Files/Unity/Hub/Editor/6000.0.40f1/Editor/Data/Tools/UnityYAMLMerge.exe" merge -p %O %B %A %A'
+# Without it, git's line merge silently corrupts scenes and prefabs.
+# ---------------------------------------------------------------
+*.unity      merge=unityyamlmerge eol=lf
+*.prefab     merge=unityyamlmerge eol=lf
+*.asset      merge=unityyamlmerge eol=lf
+*.mat        merge=unityyamlmerge eol=lf
+*.anim       merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+*.overrideController merge=unityyamlmerge eol=lf
+*.physicsMaterial2D  merge=unityyamlmerge eol=lf
+*.meta       merge=unityyamlmerge eol=lf
+*.cs         diff=csharp text
+
+# ---------------------------------------------------------------
+# Binaries — never diff, never line-ending-convert.
+# ---------------------------------------------------------------
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.psd  binary
+*.tga  binary
+*.tif  binary
+*.ico  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.mp4  binary
+*.fbx  binary
+*.blend binary
+*.ttf  binary
+*.otf  binary
+*.dll  binary
+*.so   binary
+*.pdf  binary
+
+# ---------------------------------------------------------------
+# Git LFS: deliberately NOT enabled.
+# Assets/ is ~20 MB. LFS pointer files break `git clone` for any reviewer
+# who does not have git-lfs installed — a bad first impression for zero
+# benefit at this size. If the project grows past ~100 MB, migrate with:
+#   git lfs migrate import --include="*.fbx,*.png,*.tga,*.psd,*.wav"
+# ---------------------------------------------------------------

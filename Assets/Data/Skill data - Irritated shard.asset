@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51dfdd800c67efd4d999b24f58819966, type: 3}
+  m_Name: Skill data - Irritated shard
+  m_EditorClassIdentifier: 
+  cost: 2
+  unlockByDefault: 0
+  skillType: 2
+  upgradeData:
+    upgradeType: 7
+    cooldown: 4
+    damageScaleData:
+      phyiscal: 1
+      elemental: 1
+      chillDuration: 3
+      chillSlowMultiplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockCharge: 0.4
+  displayName: Irritated shard
+  description: Shard will fly towards closest enemy.
+  icon: {fileID: 1476294382, guid: 5b46203b081656e40b5f2f4b669d520a, type: 3}
