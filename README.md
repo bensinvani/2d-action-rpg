@@ -12,12 +12,13 @@ unlocked.
 
 > ### Status: learning project, work in progress
 >
-> The architecture follows **Udemy — "Create a 2D RPG in Unity"**, which I worked
-> through and then extended. This is not an original game design, and it is not a
-> finished game: it is one scene, there is no menu, no save system, and no win or
-> lose loop. I am publishing it because the systems code is worth reading and I can
-> defend every decision in it. Known gaps are listed in [Roadmap](#roadmap) rather
-> than left for you to find.
+> The core architecture follows a Udemy 2D RPG course by
+> **[Unity Alex Dev](https://www.udemy.com/user/alex-13394/)**, which I worked through
+> and then extended with a few additions of my own. This is not an original game
+> design, and it is not a finished game: it is one scene, there is no menu, no save
+> system, and no win or lose loop. I am publishing it because the systems code is
+> worth reading and I can defend every decision in it. What is not yet built is listed
+> under [Next steps](#next-steps) rather than left for you to find.
 
 ---
 
@@ -225,8 +226,11 @@ on top of it, in the order I'd tackle it:
 
 ## Credits
 
-- **Course:** the core architecture follows a Udemy 2D RPG course, which I worked
-  through and then extended. Credit for the underlying design belongs there.
+- **Course and architecture:** [**Unity Alex Dev**](https://www.udemy.com/user/alex-13394/)
+  on Udemy. The systems design in this project — the entity/state-machine split, the
+  stat and damage model, and the skill-tree structure — follows his 2D RPG course,
+  which I worked through and then extended with a few additions of my own. Credit for
+  the underlying design belongs to him.
 - **Art:** all sprites, tilesets, icons and VFX under `Assets/Graphics/` are
   third-party assets supplied with the course. They are **not** mine and are **not**
   covered by this repository's licence.

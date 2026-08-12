@@ -37,14 +37,15 @@ their own licence terms, and the MIT grant above does **not** extend to them:
 
 | Path | Origin |
 |---|---|
-| `Assets/Graphics/**` | Sprites, tilesets, icons, VFX supplied with the Udemy 2D RPG course |
+| `Assets/Graphics/**` | Sprites, tilesets, icons, VFX supplied with the Unity Alex Dev 2D RPG course |
 | `Assets/TextMesh Pro/**` | Unity Technologies |
 | `Assets/Prefab/**` (art content) | Course-supplied art bound into prefabs |
 | Unity engine and packages | Unity Technologies, under the Unity Companion Licence |
 
-**Architecture credit:** the systems design in this project follows a Udemy
-course on building a 2D RPG in Unity, which the author worked through and then
-extended. Credit for the underlying design belongs to the course author.
+**Architecture credit:** the systems design in this project follows a Udemy 2D RPG
+course by **Unity Alex Dev** (https://www.udemy.com/user/alex-13394/), which the
+author worked through and then extended with a few additions of his own. Credit for
+the underlying design belongs to Unity Alex Dev.
 
 If you want to reuse something from this repository, reuse the **code**. Source
 your own art.
