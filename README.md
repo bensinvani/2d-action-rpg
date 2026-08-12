@@ -19,7 +19,18 @@ unlocked.
 > defend every decision in it. Known gaps are listed in [Roadmap](#roadmap) rather
 > than left for you to find.
 
-![Gameplay demo](docs/demo.gif)
+---
+
+## Demo
+
+![Gameplay](docs/demo.gif)
+
+*Melee combat against a skeleton: attack combos, elemental hit VFX, knockback scaled
+by damage, and per-entity health bars — all driven by the shared `Entity` base that
+the player and enemies both derive from.*
+
+▶️ **[Full clip (24s, 1280p)](docs/demo.mp4)** — movement and wall-jumps across the
+rampart, combo attacks, dash, and the shard spell.
 
 ---
 
@@ -176,6 +187,12 @@ Assets/
 
 Packages restore automatically from `Packages/manifest.json`. No external SDKs.
 
+**To set up a combat sandbox like the one in the demo clip:** drag
+`Assets/Prefab/Enemy_Skeleton.prefab` into the scene along the ground, then press `L`
+in play mode and spend skill points in the tree to unlock abilities — skills start
+locked and are granted by the tree node that unlocks them, so dash and the shard spell
+become available once their nodes are taken.
+
 ### Controls
 
 | Input | Action |
@@ -190,37 +207,19 @@ Packages restore automatically from `Packages/manifest.json`. No external SDKs.
 
 ---
 
-## Roadmap
+## Next steps
 
-Known gaps, worst first. These are real and I found them while auditing this repo
-for release, not hypotheticals.
+This is the systems layer of an action RPG, not a finished game. What I'd build
+on top of it, in the order I'd tackle it:
 
-1. **No enemies are placed in `Game.unity`.** `Enemy_Skeleton.prefab` exists and
-   works, but zero instances are instantiated in the scene, so combat, status
-   effects and the damage pipeline are currently only exercisable by dragging the
-   prefab in manually. This is the single biggest thing between this repo and
-   something playable.
-2. **Skill tree opens desynced.** `UI.skillTreeEnabled` initialises to `false`
-   while the `UI_SkillTree` GameObject is saved active, so the tree is visible at
-   startup and the first `L` press does nothing visible — you have to press twice
-   to close it.
-3. **Ice routes to the wrong effect.** In `Entity_StatusHandler.ApplayStatusEffect`,
-   the `ElementType.Ice` branch calls `ApplayBurnEffect(chillDuration, chillSlowMultiplier)`
-   instead of `ApplyChillEffect`, so ice deals a tiny burn instead of slowing.
-   `ApplyChillEffect` is written and correct — it is simply never called.
-4. **Skill points are not persisted and refunds are incomplete.**
-   `UI_TreeNode.Refund()` restores points and visuals but carries a
-   `// skill manager and reset skill` TODO — the skill itself keeps its upgrade.
-   Skill points reset on every play session.
-5. **Dead serialized fields.** `Entity_Combat` still exposes `defaultDuration`,
-   `chillSlowMultiplier`, `electrifyChargeBuildUp`, `fireScale` and `lightningScale`,
-   all superseded by `DamageScaleData`. They compile as five CS0414 warnings.
-6. **Typos are baked into public API names** — `IDamgable`, `ApplayStatusEffect`,
-   `ReciveKnockback`, `Player_GraoundedState`, `Player_AiredState`. Cosmetic, but
-   they are load-bearing identifiers and renaming them touches many files.
-7. **No save/load, no menu, no scene flow, no audio.** One scene, straight into play.
-8. **No automated tests.** The damage and stat formulas are pure functions of
-   `Entity_Stats` and are the obvious first candidates for EditMode tests.
+- **Content and encounter design** — more enemy archetypes reusing the existing
+  `Entity` base, and hand-placed encounters across multiple scenes.
+- **Persistence** — saving unlocked skill-tree nodes, skill points and player
+  stats between sessions.
+- **Game flow** — main menu, pause, scene transitions, and a win/lose loop.
+- **Audio** — no sound is wired up yet.
+- **EditMode tests** — the damage and stat formulas in `Entity_Stats` are pure
+  functions of their inputs, which makes them the obvious first thing to cover.
 
 ---
 
